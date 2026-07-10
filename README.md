@@ -1,5 +1,7 @@
 # Olist Analytics Agent
 
+> 📽️ [View the companion presentation](https://amdsrinivas.github.io/agentic-analytics)
+
 A deterministic analytics agent that answers business questions about the
 Olist Brazilian e-commerce marketplace (~100K orders, 2016–2018) using the
 Gemini Interactions API.
