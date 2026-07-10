@@ -6,41 +6,12 @@
  */
 
 const NavigationPlugin = () => {
-    let timerPlugin = null;
-    let notesOverlay = null;
-    let notesVisible = false;
     let slideJump = null;
     let revealRef = null;
 
     /**
      * Update the slide counter display
      */
-    /**
-     * Toggle presenter notes overlay.
-     * Reveal.js has built-in speaker notes, but we add a simple overlay
-     * for presenter notes shown directly on the slide.
-     */
-    function toggleNotes() {
-        notesVisible = !notesVisible;
-        if (notesOverlay) {
-            notesOverlay.classList.toggle("visible", notesVisible);
-        }
-        updateNotesContent();
-    }
-
-    /**
-     * Update notes overlay content to current slide's notes.
-     */
-    function updateNotesContent() {
-        if (!notesOverlay || !notesVisible || !revealRef) return;
-
-        // Reveal.js stores notes in data-notes attribute
-        const currentSlide = revealRef.getCurrentSlide();
-        if (currentSlide) {
-            const notes = currentSlide.getAttribute("data-notes") || "";
-            notesOverlay.querySelector(".notes-content").textContent = notes;
-        }
-    }
 
     return {
         id: "custom-navigation",
@@ -93,72 +64,14 @@ const NavigationPlugin = () => {
                 }
             });
 
-            // Create presenter notes overlay
-            notesOverlay = document.createElement("div");
-            notesOverlay.className = "presenter-notes-overlay";
-            notesOverlay.innerHTML = `
-        <div class="notes-label">🎤 Presenter Notes</div>
-        <div class="notes-content"></div>`;
-            document.body.appendChild(notesOverlay);
-
             // Listen to slide changes
             reveal.on("slidechanged", () => {
                 updateJumpSelect();
-                updateNotesContent();
             });
 
             reveal.on("ready", () => {
                 buildJumpOptions();
                 updateJumpSelect();
-            });
-
-            // Keyboard shortcuts
-            document.addEventListener("keydown", (e) => {
-                // Toggle timer: T (show + start)
-                if (e.key === "t" || e.key === "T") {
-                    if (
-                        document.activeElement &&
-                        document.activeElement.tagName === "INPUT"
-                    )
-                        return;
-                    if (timerPlugin) {
-                        timerPlugin.toggle();
-                    }
-                }
-
-                // Pause / Resume timer: Q
-                if (e.key === "q" || e.key === "Q") {
-                    if (
-                        document.activeElement &&
-                        document.activeElement.tagName === "INPUT"
-                    )
-                        return;
-                    if (timerPlugin) {
-                        timerPlugin.togglePlayPause();
-                    }
-                }
-
-                // Reset timer: R
-                if (e.key === "r" || e.key === "R") {
-                    if (
-                        document.activeElement &&
-                        document.activeElement.tagName === "INPUT"
-                    )
-                        return;
-                    if (timerPlugin) {
-                        timerPlugin.reset();
-                    }
-                }
-
-                // Toggle presenter notes: N
-                if (e.key === "n" || e.key === "N") {
-                    if (
-                        document.activeElement &&
-                        document.activeElement.tagName === "INPUT"
-                    )
-                        return;
-                    toggleNotes();
-                }
             });
 
             // Swipe support (touch)
@@ -189,12 +102,6 @@ const NavigationPlugin = () => {
             });
         },
 
-        /** Register the timer plugin for keyboard integration */
-        setTimer(plugin) {
-            timerPlugin = plugin;
-        },
-
-        toggleNotes,
         updateJumpSelect,
     };
 
