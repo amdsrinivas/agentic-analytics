@@ -1,2 +1,12 @@
-outline.md
-demo/
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment
+.env
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
